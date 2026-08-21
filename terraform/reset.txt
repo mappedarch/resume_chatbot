@@ -1,0 +1,7 @@
+Log into the AWS Console.
+Go to IAM -> Roles.
+Search for and click on your Lambda role: nitya-resume-chatbot-lambda-role.
+Scroll down to the Permissions policies section.
+You will see a policy named nitya-resume-chatbot-kill-switch attached to it.
+Click the Detach button next to it (and confirm).
+Your chatbot will instantly start working again!

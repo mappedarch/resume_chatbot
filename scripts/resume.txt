@@ -1,0 +1,78 @@
+Title - AI Solutions Architect | Agentic Systems | Cloud Security | AWS SAP | CISSP
+LinkedIn, Blog, GitHub
+Sprachen: Deutsch (Sehr gut), Englisch (Fließend) 
+Niederlassungserlaubnis in Deutschland
+Deutscher Führerschein
+
+Kompetenzen
+
+Brücke zwischen Business und Technologie über den gesamten Delivery-Lifecycle
+Direkte Zusammenarbeit mit Kunden, Senior Management und Partnern / Lieferanten in globalen Unternehmen
+AI-Architektur, Cloud-Architektur, Sicherheit, Compliance & Risikobewertung in AWS-Umgebungen
+Konzeption & Implementierung von DevSecOps-Pipelines
+Architektur-Reviews, Proof-of-Concept & Pre-Sales (RFP, Angebote)
+Technische Führung & Mentoring von verteilten internationalen Teams
+Ausgeprägte Eigenverantwortung und unternehmerisches Denken
+
+IT kenntnisse
+
+Generative KI & Agentic Systeme
+Multi-agent orchestration (CrewAI, LangChain), RAG pipelines, MCP server design, AWS Bedrock, LangSmith observability, prompt engineering, agentic workflow design 
+Cloud & Infrastruktur
+AWS (Landing Zone, Event-Driven Architekturen, Sicherheit, Microservices)
+CI/CD, Infrastructure as Code (IaC)
+Gitlab, GitHub, Jenkins, SonarQube, AWS CodeBuild, CodePipeline, Terraform, CDK
+Sprachen & Datenbanken
+Java, Python, RDBMS (MySQL, Postgres), NoSQL (DynamoDB)
+Observability 
+AWS CloudWatch, Prometheus, Grafana
+Kollaboration & Dokumentation
+ARC42, UML, DrawIO, Jira, Confluence, MS Teams
+
+
+Zertifizierungen 
+
+CISSP (Jan 2026)
+CrewAI (from deeplearning.ai) (Apr 2025)  	
+AWS Certified Security Specialty (Laufend)
+AWS Solutions Architect Professional (Juni 2024)
+Model Context Protocol (from Udemy) (Juni 2025)
+
+
+KI-Architektur & Open-Source-Projekte  (GitHub, Blog)
+
+FinBankAI — Eine Referenzplattform, die zeigt, wie KI in eine regulierte europäische Bank integriert werden kann, ohne Compliance oder Nachvollziehbarkeit zu opfern. Sie deckt den gesamten Stack ab, von der Bearbeitung von Anfragen durch Relationship Manager über Multi-Agenten-Orchestrierung und regulatorischen Dokumentenabruf bis hin zu unveränderlichen Audit-Trails, entwickelt nach DSGVO- und EU-AI-Act-Standards.
+TrackHaul — Eine produktionsreife AWS-Plattform für einen fiktiven großen europäischen Logistikbetreiber. Sie umfasst Multi-Account-Governance, serverlose Flottenoperationen, Echtzeit-Telemetrieverarbeitung und eine KI-gestützte Flottenintelligenzschicht, wobei die DSGVO-Konformität auf Infrastrukturebene durchgesetzt wird.
+AI-Arch-Patterns — Ein Katalog von Enterprise-KI-Architekturmustern, abgestimmt auf reale geschäftliche Anforderungen, mit Schwerpunkt auf Modellauswahl, Anbieterresilienz und Sicherheitsentscheidungen, die sich direkt auf Lieferung und Kosten auswirken.
+
+Berufserfahrung
+Capgemini (Stuttgart - Germany) | Anfang Okt 2022  bis Okt 2025
+Kunde: Capgemini | Apr. 2025 – Okt. 2025 | Bereich: Agentische KI, Modernisierung
+Entwicklung und Lieferung einer wiederverwendbaren Python-Library für KI-gestützte Legacy-Code-Modernisierung, die direkt 45+ Migrationsprojekte im Portfolio ermöglichte
+Definition der End-to-End-Architektur und Koordination der Anforderungen zwischen Architekten, Product Ownern und einem standortübergreifenden Team zur Sicherstellung einheitlicher Lieferstandards
+Kunde: Covestro | Sep. 2024 – Mär. 2025 | Bereich: Full-Stack-Anwendungsentwicklung (Domäne – Kunststoffe)
+Verantwortung für End-to-End-Architektur und Sicherheitsstatus einer cloud-nativen AWS-Serverless-Anwendung mit 5.000+ Nutzern
+Durchsetzung von Entwicklungsstandards in einem verteilten Team durch Einbettung von SAST, Dependency-Scanning und Secret-Detection als verbindliche CI/CD-Release-Gates zur Reduzierung des Sicherheitsrisikos bei jedem Deployment
+Architektur sicherer externer Systemintegrationen mit Etablierung von Authentifizierungs- und Daten-Governance-Standards, die im gesamten Projekt übernommen wurden
+Definition und Nachverfolgung von Liefer-KPIs mit Berichterstattung an die Covestro- und Capgemini-Führungsebene zur Förderung von Transparenz und Verantwortlichkeit
+Kunde: Mercedes-Benz | Jan. 2024 – Jun. 2024 | Bereich: Tool-Evaluierung für Application Performance Monitoring
+Nach kritischer Performance-Degradierung durch eine Rechenzentrum-Migration Leitung eines globalen Teams durch eine strukturierte APM-Tool-Evaluierung mittels PoCs und Bewertung von Fähigkeiten und Performance-SLAs – mit direktem Einfluss auf die Adoptionsentscheidung
+Leitung der vollständigen APM-Implementierung, die die Ursache der Performance-Probleme erfolgreich identifizierte und die Systemstabilität eines geschäftskritischen Ersatzteil-Lager Haltungssystems wiederherstellte.
+Kunde: Mercedes-Benz | Dez. 2022 – Okt. 2023 | Bereich: Enterprise Application Integration (Domäne – Automotive)
+Leitung der Integration einer neuen, geschäftskritischen Schnittstelle in das globale Mercedes-Benz Point-of-Sales-System, mit Koordination international verteilter Teams von der Analyse bis zum Go-Live
+Primärer Ansprechpartner für den Kunden, zuständig für Stakeholder-Kommunikation, Designentscheidungen und Lieferverantwortung im weltweiten Rollout
+
+
+Krumb Kraft LLP (Bengaluru, Indien) | Mitgründer & IT-Leiter | Anfang Jan. 2018 bis Sep. 2022
+Aufbau des Unternehmens von einem Heimbetrieb zu einer 15-köpfigen, gesamtindischen Liefer Brand innerhalb von 5 Jahren – mit vollständiger Betriebskontinuität während der Pandemie und technologiegetriebenem Wachstum
+Als Mitgründer und IT-Leiter Konzeption und Aufbau der gesamten IT-Infrastruktur von Grund auf, umfassend E-Commerce, Auftragsverwaltung, CRM, Logistik, Einkauf und Buchhaltung – als alleiniger technischer Entscheidungsträger mit konsequenter Kostenkontrolle
+
+
+Robert Bosch (Bengaluru, Stuttgart) | Anfang Feb. 1998 bis Dez. 2017
+Über eine 20-jährige Laufbahn bei Bosch vom Entwickler zum technischen Leiter einer 270-köpfigen Abteilung aufgestiegen, mit Aufbau und Leitung eines Cybersecurity Centre of Competence.
+Verantwortung für Architektur, Sicherheitsdesign und Lieferung mehrerer komplexer Produkte in den Bereichen Fahrzeugdiagnose und Telematik.
+Koordination von Architektur- und Sicherheitsvorhaben über interne Teams, externe Dienstleister und Senior-Stakeholder in zwei Ländern hinweg, mit konsequenter Umsetzung komplexer technischer Programme bis zum erfolgreichen Abschluss.
+
+Ausbilding
+
+Bachelor-Abschluss in Mechanical Engineering

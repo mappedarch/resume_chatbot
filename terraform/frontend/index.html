@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nityanandas KI-Lebenslauf-Chatbot</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        /* Forces padding/borders to stay inside the element width */
+        * { box-sizing: border-box; }
+        
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .chat-container { width: 100%; max-width: 600px; background: white; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; height: 80vh; }
+        .header { background: #232f3e; color: white; padding: 15px; text-align: center; }
+        
+        /* PROGRESS BAR STYLES */
+        .progress-container { height: 4px; width: 100%; background: #eee; display: none; overflow: hidden; }
+        .progress-bar { height: 100%; width: 40%; background: #ff9900; animation: loading-slide 1s infinite ease-in-out; }
+        @keyframes loading-slide { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
+
+        .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .message { padding: 12px 15px; border-radius: 15px; max-width: 80%; line-height: 1.4; }
+        .user-msg { background: #0073bb; color: white; align-self: flex-end; }
+        .bot-msg { background: #eaeded; color: #232f3e; align-self: flex-start; }
+        
+        .input-area { display: flex; padding: 15px; border-top: 1px solid #ddd; gap: 10px; }
+        input[type="text"] { flex: 1; min-width: 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        button { background: #ff9900; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; flex-shrink: 0; }
+        button:hover { background: #e88b00; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .disclaimer { text-align: center; font-size: 12px; color: #666; padding: 10px; background: #f4f7f6; }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="header">
+            <h2>Nityanandas KI-Lebenslauf-Chatbot</h2>
+        </div>
+        
+        <!-- PROGRESS BAR HTML -->
+        <div id="progress-bar-container" class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+
+        <div class="messages" id="chat-box">
+            <div class="message bot-msg">Hallo, ich bin Nityanandas KI-Lebenslauf-Chatbot. Fragen Sie mich gerne alles zu meiner Erfahrung, meinen Projekten oder Fähigkeiten!</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Frage eingeben..." onkeypress="handleKeyPress(event)">
+            <button id="send-btn" onclick="sendMessage()">Senden</button>
+        </div>
+        <div class="disclaimer">
+            Hinweis: KI kann Fehler machen. Bitte überprüfen Sie wichtige Informationen.<br>
+            Maximal 5 Fragen pro Sitzung erlaubt.
+        </div>
+    </div>
+
+    <script>
+        // 1. Generate or retrieve unique session ID
+        let sessionId = localStorage.getItem('chat_session_id');
+        if (!sessionId) {
+            sessionId = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+            localStorage.setItem('chat_session_id', sessionId);
+        }
+
+        // 2. Retrieve question count from local storage
+        const MAX_QUESTIONS = 5;
+        let questionCount = parseInt(localStorage.getItem('chat_question_count') || '0');
+
+        // 3. Helper function to lock down the UI
+        function disableChatUI(message) {
+            const inputField = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const chatBox = document.getElementById('chat-box');
+            
+            inputField.disabled = true;
+            inputField.placeholder = "Sitzungslimit erreicht";
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Gesperrt';
+            
+            const limitMsg = document.createElement('div');
+            limitMsg.className = 'message bot-msg';
+            
+            const fallback = "Sie haben das Limit von 5 Fragen erreicht. Ich hoffe, die Antworten waren hilfreich! Bei weiterem Interesse freue ich mich über eine direkte Nachricht über die Kontaktdaten in meinem Lebenslauf.";
+            limitMsg.innerHTML = marked.parse(message || fallback);
+            chatBox.appendChild(limitMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // 4. Check immediately on page load if the user already hit the limit
+        if (questionCount >= MAX_QUESTIONS) {
+            disableChatUI();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            // Prevent sending if already locked
+            if (questionCount >= MAX_QUESTIONS) {
+                disableChatUI();
+                return;
+            }
+
+            const inputField = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const chatBox = document.getElementById('chat-box');
+            const progressBar = document.getElementById('progress-bar-container');
+            const question = inputField.value.trim();
+
+            if (!question) return;
+
+            // Add user message to chat
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user-msg';
+            userMsg.textContent = question;
+            chatBox.appendChild(userMsg);
+
+            // Clear input, disable button, SHOW PROGRESS BAR
+            inputField.value = '';
+            sendBtn.disabled = true;
+            sendBtn.textContent = '...';
+            progressBar.style.display = 'block'; // Show loading bar
+
+            try {
+                // Call the API via CloudFront (relative path)
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question, session_id: sessionId })
+                });
+
+                const data = await response.json();
+
+                // Check if backend rejected it (Rate limit hit)
+                if (response.status === 429) {
+                    localStorage.setItem('chat_question_count', '5');
+                    questionCount = 5;
+                    disableChatUI(data.answer);
+                    return;
+                }
+
+                // Add bot response to chat
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message bot-msg';
+                botMsg.innerHTML = marked.parse(data.answer);
+                chatBox.appendChild(botMsg);
+
+                // Increment count and save to local storage
+                questionCount++;
+                localStorage.setItem('chat_question_count', questionCount.toString());
+
+                // If they just hit the limit, disable the UI
+                if (questionCount >= MAX_QUESTIONS) {
+                    disableChatUI();
+                }
+
+            } catch (error) {
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'message bot-msg';
+                errorMsg.textContent = "Sorry, I couldn't connect to the server.";
+                chatBox.appendChild(errorMsg);
+                console.error("Error:", error);
+            } finally {
+                // Re-enable button if not locked, HIDE PROGRESS BAR
+                if (!document.getElementById('user-input').disabled) {
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = 'Senden';
+                }
+                progressBar.style.display = 'none'; // Hide loading bar
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
